@@ -9,7 +9,7 @@ export const personal = {
   github: "https://github.com/AkhilMarthi",
 };
 
-export const summary = `Senior Software Engineer with 5 years of experience in Distributed Systems Architecture, microservices and edge-caching for a global Sports OTT platform (DAZN). Specialized in designing highly scalable and high-availability media pipelines, predictive auto-scaling strategies, and event-driven telemetry serving millions of active users globally. Proficient in Node.js, TypeScript, NestJS, React.js, GraphQL and enterprise AWS cloud infrastructure (Lambda, SQS, ECS, RDS, DynamoDB, CloudFront). Strong domain knowledge in building real-time content scoring, AI-powered document intelligence solutions (RAG) and automated content generation workflows.`;
+export const summary = `Senior Software Engineer with 5+ years of experience in Distributed Systems Architecture, microservices and edge-caching for a global Sports OTT platform (DAZN). Specialized in designing highly scalable and high-availability media pipelines, predictive auto-scaling strategies, and event-driven telemetry serving millions of active users globally. Proficient in Node.js, TypeScript, NestJS, Python (FastAPI, Pydantic), React.js, GraphQL and enterprise AWS cloud infrastructure (Lambda, SQS, ECS, RDS, DynamoDB, CloudFront). Strong domain knowledge in building real-time content scoring, AI-powered document intelligence solutions (RAG) and automated content generation workflows.`;
 
 export const experience = [
   {
@@ -28,8 +28,8 @@ export const experience = [
         text: "Offloaded high-frequency user telemetry to data engineering teams via Amazon SQS queues, securely decoupling core user-facing scoring logic from analytics pipelines.",
       },
       {
-        title: "Sports Domain Expertise",
-        text: "Deep hands-on knowledge of the sports data lifecycle — from fixture creation and broadcast scheduling through live event metadata propagation to frontend delivery; worked directly with sports data feeds, competition/team/event taxonomies, and live-stream capture workflows across multiple global sports properties.",
+        title: "High-Concurrency Async API Service (Python / FastAPI)",
+        text: "Designed an asynchronous backend service using FastAPI, Pydantic, and asyncio featuring strict request/response schema validation, dependency-injected AWS boto3 clients (S3, SQS, DynamoDB), async background tasks, and auto-generated OpenAPI documentation.",
       },
     ],
   },
@@ -86,10 +86,10 @@ export const projects = [
     title: "AI Legal Research Assistant",
     company: "Independent / Full-Stack Project",
     github: "https://github.com/AkhilMarthi/Legal-research-assistant",
-    tags: ["NestJS", "TypeScript", "React.js", "Ollama (llama3.2 + nomic-embed-text)", "Qdrant Vector DB", "Docker Compose", "Server-Sent Events (SSE)"],
+    tags: ["Python", "FastAPI", "Pydantic", "asyncio", "React.js", "Ollama (llama3.2 + nomic-embed-text)", "Qdrant Vector DB", "Docker Compose", "SSE"],
     bullets: [
-      "Architected a legal document intelligence platform supporting PDF/MD/TXT uploads, 512-token overlapping semantic chunking, 768D vector embeddings, and Qdrant cosine similarity search to retrieve context and generate grounded answers via llama3.2.",
-      "Streamed LLM responses token-by-token to the React frontend using Server-Sent Events (SSE) via NestJS Observable for a ChatGPT-style streaming UX.",
+      "Architected an async RAG legal document platform using FastAPI, Pydantic, and asyncio—supporting PDF/MD/TXT ingestion (PyMuPDF), overlapping chunking, 768D embeddings (nomic-embed-text), and Qdrant cosine search for grounded llama3.2 answers.",
+      "Streamed LLM responses token-by-token to the React frontend over Server-Sent Events (SSE) using FastAPI StreamingResponse and async generators (httpx.AsyncClient) for a low-latency, ChatGPT-style streaming UX.",
       "Built session-based conversation memory, structured citations, SHA-256 embedding caching, and PromptGuardService injection protection utilizing XML envelope boundaries.",
     ],
   },
@@ -118,7 +118,7 @@ export const skills = [
   },
   {
     category: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Python"],
+    items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Python (FastAPI, Pydantic)"],
   },
   {
     category: "Media Processing",

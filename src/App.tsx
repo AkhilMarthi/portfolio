@@ -44,12 +44,15 @@ const EXPERIENCE = [
     achievements: [
       'System Design & Architecture Ownership: Orchestrated end-to-end distributed system design, API architectural reviews, and production scalability across high-throughput microservices serving millions of concurrent live sports viewers - utilizing Node.js, TypeScript, NestJS, GraphQL, React.js, and AWS (ECS, Lambda, RDS, DynamoDB, CloudFront, S3, SQS, SNS, ALB, Route 53).',
       'Event-Driven Data Pipelines: Offloaded high-frequency user telemetry to data engineering teams via Amazon SQS queues, securely decoupling core user-facing scoring logic from analytics pipelines.',
-      'Sports Domain Expertise: Deep hands-on knowledge of the sports data lifecycle — from fixture creation and broadcast scheduling through live event metadata propagation to frontend delivery; worked directly with sports data feeds, competition/team/event taxonomies, and live-stream capture workflows across multiple global sports properties.',
+      'High-Concurrency Async API Service (Python / FastAPI): Designed an asynchronous backend service using FastAPI, Pydantic, and asyncio featuring strict request/response schema validation, dependency-injected AWS boto3 clients (S3, SQS, DynamoDB), async background tasks, and auto-generated OpenAPI documentation.',
     ],
     technologies: [
       'Node.js',
       'TypeScript',
       'NestJS',
+      'Python (FastAPI)',
+      'Pydantic',
+      'asyncio',
       'GraphQL',
       'React.js',
       'AWS ECS',
@@ -106,6 +109,7 @@ const SKILLS = [
     title: 'Backend, AI & RAG Solutions',
     skills: [
       { name: 'Node.js (v20 / v22 LTS) & NestJS', level: 96 },
+      { name: 'Python (FastAPI, Pydantic, asyncio)', level: 88 },
       { name: 'Express.js & REST APIs', level: 94 },
       { name: 'GraphQL & Microservices', level: 90 },
       { name: 'LLM, RAG & Document Chunking Pipelines', level: 88 },
@@ -130,7 +134,7 @@ const SKILLS = [
       { name: 'JavaScript (ES6+), HTML5 & CSS3', level: 94 },
       { name: 'React.js (v18) & Next.js', level: 90 },
       { name: 'Redux & Context API', level: 88 },
-      { name: 'Python', level: 50 },
+      { name: 'Python (FastAPI, Pydantic)', level: 88 },
     ],
   },
   {
@@ -194,17 +198,17 @@ const PROJECTS = [
     github: 'https://github.com/AkhilMarthi/Legal-research-assistant',
     demoVideo: '/videos/legal-ai-demo.mp4',
     architecture: {
-      ingestion: 'PDF Upload ➔ pdf-parse ➔ 800-char Overlapping Chunks ➔ nomic-embed-text (768D) ➔ Qdrant Vector DB',
-      retrieval: 'User Query ➔ PromptGuard Heuristic Scan ➔ Qdrant Cosine Similarity (Top 4 Chunks) ➔ Sliding Window Memory ➔ Llama 3.2 SSE Token Stream',
+      ingestion: 'PDF Upload ➔ PyMuPDF ➔ Overlapping Chunks ➔ nomic-embed-text (768D) ➔ Qdrant Vector DB',
+      retrieval: 'User Query ➔ PromptGuard Heuristic Scan ➔ Qdrant Cosine Similarity ➔ Session Memory ➔ Llama 3.2 SSE Token Stream',
     },
     description:
-      'Architected a legal document intelligence platform supporting PDF/MD/TXT uploads, 800-character overlapping semantic chunking, 768D vector embeddings, and Qdrant cosine similarity search to retrieve context and generate grounded answers via llama3.2.',
+      'Architected an async RAG legal document platform using FastAPI, Pydantic, and asyncio—supporting PDF/MD/TXT ingestion (PyMuPDF), overlapping chunking, 768D embeddings (nomic-embed-text), and Qdrant cosine search for grounded llama3.2 answers.',
     achievements: [
-      'Architected a legal document intelligence platform supporting PDF/MD/TXT uploads, 800-character overlapping semantic chunking, 768D vector embeddings, and Qdrant cosine similarity search to retrieve context and generate grounded answers via llama3.2.',
-      'Streamed LLM responses token-by-token to the React frontend using Server-Sent Events (SSE) via NestJS Observable for a ChatGPT-style streaming UX.',
+      'Architected an async RAG legal document platform using FastAPI, Pydantic, and asyncio—supporting PDF/MD/TXT ingestion (PyMuPDF), overlapping chunking, 768D embeddings (nomic-embed-text), and Qdrant cosine search for grounded llama3.2 answers.',
+      'Streamed LLM responses token-by-token to the React frontend over Server-Sent Events (SSE) using FastAPI StreamingResponse and async generators (httpx.AsyncClient) for a low-latency, ChatGPT-style streaming UX.',
       'Built session-based conversation memory, structured citations, SHA-256 embedding caching, and PromptGuardService injection protection utilizing XML envelope boundaries.',
     ],
-    technologies: ['NestJS', 'TypeScript', 'React.js', 'Ollama (llama3.2 + nomic-embed-text)', 'Qdrant Vector DB', 'Docker Compose', 'Server-Sent Events (SSE)'],
+    technologies: ['Python', 'FastAPI', 'Pydantic', 'asyncio', 'React.js', 'Ollama (llama3.2 + nomic-embed-text)', 'Qdrant Vector DB', 'Docker Compose', 'SSE'],
     image: 'https://images.pexels.com/photos/5668882/pexels-photo-5668882.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
 ];
@@ -302,7 +306,7 @@ function Hero() {
               Senior Full-Stack Engineer | Distributed Systems & Architecture
             </h2>
             <p className="text-lg text-gray-700 mb-8 leading-relaxed max-w-2xl">
-              Senior Software Engineer with 5 years of experience in Distributed Systems Architecture,
+              Senior Software Engineer with 5+ years of experience in Distributed Systems Architecture,
               microservices and edge-caching for a global Sports OTT platform (DAZN). Specialized in designing
               highly scalable and high-availability media pipelines, predictive auto-scaling strategies, and
               event-driven telemetry serving millions of active users globally.
@@ -368,9 +372,9 @@ function Hero() {
 // ─── ABOUT ────────────────────────────────────────────────
 function About() {
   const cards = [
-    { icon: <Clock className="w-8 h-8 text-blue-600" />, title: '5 Years Experience', description: 'Deep experience in distributed systems, cloud infrastructure, and full-stack development at scale' },
+    { icon: <Clock className="w-8 h-8 text-blue-600" />, title: '5+ Years Experience', description: 'Deep experience in distributed systems, cloud infrastructure, and full-stack development at scale' },
     { icon: <Code2 className="w-8 h-8 text-green-600" />, title: 'System Design Expert', description: 'Architected solutions serving millions of sports fans with high availability and low latency' },
-    { icon: <Users className="w-8 h-8 text-purple-600" />, title: 'Sports OTT Domain', description: 'Deep knowledge of sports data lifecycle: fixtures, metadata, live streaming, and content delivery' },
+    { icon: <Users className="w-8 h-8 text-purple-600" />, title: 'Async Backend & FastAPI', description: 'Built high-concurrency APIs in Node.js, NestJS, and Python (FastAPI, Pydantic, asyncio) on AWS' },
     { icon: <Zap className="w-8 h-8 text-yellow-600" />, title: 'AI & Media Engineering', description: 'From AI-powered RAG pipelines to adaptive video transcoding and edge-caching architectures' },
   ];
   return (
@@ -388,13 +392,13 @@ function About() {
             <h3 className="text-2xl font-bold text-gray-900 mb-6">My Journey</h3>
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>
-                Senior Software Engineer with 5 years of experience in Distributed Systems Architecture, microservices and edge-caching for a global Sports OTT platform (DAZN). Specialized in designing highly scalable and high-availability media pipelines, predictive auto-scaling strategies, and event-driven telemetry serving millions of active users globally.
+                Senior Software Engineer with 5+ years of experience in Distributed Systems Architecture, microservices and edge-caching for a global Sports OTT platform (DAZN). Specialized in designing highly scalable and high-availability media pipelines, predictive auto-scaling strategies, and event-driven telemetry serving millions of active users globally.
               </p>
               <p>
-                Proficient in Node.js, TypeScript, NestJS, React.js, GraphQL, and enterprise AWS cloud infrastructure (Lambda, SQS, ECS, RDS Aurora, DynamoDB, CloudFront). At DAZN, I’ve orchestrated end-to-end distributed system design and solved complex production challenges: eliminating severe DynamoDB read throttling across 1000+ concurrent ECS tasks by 90% via CloudFront edge-caching, slashing ALB 5xx errors by 90% via predictive pre-warming and request-rate auto-scaling, and driving an 85% infrastructure cost reduction by migrating FFmpeg transcoding workloads to EC2 Spot Instances.
+                Proficient in Node.js, TypeScript, NestJS, Python (FastAPI, Pydantic), React.js, GraphQL, and enterprise AWS cloud infrastructure (Lambda, SQS, ECS, RDS Aurora, DynamoDB, CloudFront). At DAZN, I’ve orchestrated end-to-end distributed system design and solved complex production challenges: eliminating severe DynamoDB read throttling across 1000+ concurrent ECS tasks by 90% via CloudFront edge-caching, slashing ALB 5xx errors by 90% via predictive pre-warming and request-rate auto-scaling, and driving an 85% infrastructure cost reduction by migrating FFmpeg transcoding workloads to EC2 Spot Instances.
               </p>
               <p>
-                Beyond streaming systems, I bring strong domain expertise in building real-time content scoring, AI-powered document intelligence solutions (RAG with Ollama, Qdrant, and token-streaming SSE), and automated content generation workflows.
+                Beyond streaming systems, I bring strong domain expertise in building real-time content scoring, AI-powered document intelligence solutions (RAG with FastAPI, Ollama, Qdrant, and token-streaming SSE), and automated content generation workflows.
               </p>
             </div>
           </div>
@@ -620,16 +624,16 @@ function Projects() {
 
                         <div className="drawio-node" style={{ borderColor: 'rgba(168, 85, 247, 0.4)' }}>
                           <span className="drawio-node-tag" style={{ background: 'rgba(168, 85, 247, 0.2)', color: '#c084fc' }}>Backend</span>
-                          <div className="drawio-node-title">⚙️ pdf-parse</div>
-                          <div className="drawio-node-sub">NestJS Parser</div>
+                          <div className="drawio-node-title">⚙️ PyMuPDF</div>
+                          <div className="drawio-node-sub">FastAPI Parser</div>
                         </div>
 
                         <span className="drawio-arrow">➔</span>
 
                         <div className="drawio-node" style={{ borderColor: 'rgba(236, 72, 153, 0.4)' }}>
                           <span className="drawio-node-tag" style={{ background: 'rgba(236, 72, 153, 0.2)', color: '#f472b6' }}>Chunker</span>
-                          <div className="drawio-node-title">✂️ LangChain</div>
-                          <div className="drawio-node-sub">800c / 150 overlap</div>
+                          <div className="drawio-node-title">✂️ Async Chunker</div>
+                          <div className="drawio-node-sub">Overlapping Chunks</div>
                         </div>
 
                         <span className="drawio-arrow">➔</span>
@@ -689,7 +693,7 @@ function Projects() {
                         <div className="drawio-node" style={{ borderColor: 'rgba(14, 165, 233, 0.4)' }}>
                           <span className="drawio-node-tag" style={{ background: 'rgba(14, 165, 233, 0.2)', color: '#38bdf8' }}>LLM Engine</span>
                           <div className="drawio-node-title">🤖 Llama 3.2</div>
-                          <div className="drawio-node-sub">SSE Token Stream</div>
+                          <div className="drawio-node-sub">FastAPI SSE Stream</div>
                         </div>
                       </div>
                     </div>
